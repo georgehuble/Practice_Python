@@ -1,59 +1,38 @@
-# смотри это видео много раз https://youtu.be/ACqsYPbgePk
-from enum import verify
 from typing import Any, TypeAlias
 
 JSON: TypeAlias = dict[str, Any]
 
 
 class Name:
-    @staticmethod
-    def verify_name(name):
-        if type(name) != str:
-            raise TypeError("Имя должно быть строкой")
+    def verify(self, value):
+        if not isinstance(value, str):
+            raise TypeError("Значение должно быть строкой!")
 
-    def __set_name__(self, owner, name):
+    def __set_name__(self, owner, name: str):
         self.name = name
 
-    def __get__(self, instance, owner):
+    def __get__(self, instance, owner: str):
         return instance.payload[self.name]
 
-    def __set__(self, instance, value):
-        self.verify_name(value)
+    def __set__(self, instance, value: str):
+        self.verify(value)
         instance.payload[self.name] = value
 
 
-class Slug:
-    @staticmethod
-    def verify_name(name):
-        if type(name) != str:
-            raise TypeError("Записи, используемые в URL-адресах должны быть строкой")
-
-    def __set_name__(self, owner, name):
-        self.name = name
-
-    def __get__(self, instance, owner):
-        return instance.payload[self.name]
-
-    def __set__(self, instance, value):
-        self.verify_name(value)
-        instance.payload[self.name] = value
+class Slug(Name):
+    def verify(self, value):
+        super().verify(value)
+        if " " in value:
+            raise ValueError("Значение не должно содержать пробелов!")
 
 
-class Href:
-    @staticmethod
-    def verify_name(name):
-        if type(name) != str:
-            raise TypeError("Hypertext reference должен быть строкой")
-
-    def __set_name__(self, owner, name):
-        self.name = name
-
-    def __get__(self, instance, owner):
-        return instance.payload[self.name]
-
-    def __set__(self, instance, value):
-        self.verify_name(value)
-        instance.payload[self.name] = value
+class Href(Name):
+    def verify(self, value):
+        super().verify(value)
+        is_absolute = value.startswith("http://") or value.startswith("https://")
+        is_relative = value.startswith("/") or value.startswith("#")
+        if not (is_absolute or is_relative):
+            raise ValueError("Неверный формат URL")
 
 
 class Model:
@@ -87,7 +66,10 @@ class Field:
         result[keys[-1]] = value
 
 
-m = Model({"name": "Лёха", "slug": "anapa.com/", "href": "http://..."})
+m = Model({"name": "Лёха", "slug": "anapa.com", "href": "http://..."})
+m.name = "игорь"
+m.slug = "anapa.com"
+m.href = "http://C/My Documents/"
 print(m.name)
 print(m.slug)
 print(m.href)
