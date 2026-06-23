@@ -4,12 +4,12 @@ from datetime import date
 from bs4 import BeautifulSoup
 
 
-# TODO Нарушение принципа единственной ответственности;
-# TODO Использование строки "%Y%m%d" вынести в константу;
-# TODO Риск двойных слэшей в f"{url}{href}" при склейке URL;
-# TODO split("oil_xls_")[1][:8] - заменить на регулярные выражения;
-# TODO Нет валидации входных данных start_date > end_date;
-# TODO Неполная типизация данных, рекомендуется добавить type hints.
+# TODO Нарушение принципа единственной ответственности
+# TODO Использование строки "%Y%m%d" вынести в константу
+# TODO Риск двойных слэшей в f"{url}{href}" при склейке URL
+# TODO split("oil_xls_")[1][:8] - заменить на регулярные выражения
+# TODO Нет валидации входных данных start_date > end_date
+# TODO Неполная типизация данных, рекомендуется добавить type hints
 
 
 def parse_page_links(html: str, start_date: date, end_date: date, url: str):
