@@ -5,14 +5,10 @@ from bs4 import BeautifulSoup
 
 
 # TODO: Нарушение принципа единственной ответственности
-# TODO: Использование строки "%Y%m%d" вынести в константу
-# TODO: Риск двойных слэшей в f"{url}{href}" при склейке URL
-# TODO: split("oil_xls_")[1][:8] - заменить на регулярные выражения
-# TODO: Нет валидации входных данных start_date > end_date
 # TODO: Неполная типизация данных, рекомендуется добавить type hints
-
-
+# TODO: Нет валидации входных данных start_date > end_date
 def parse_page_links(html: str, start_date: date, end_date: date, url: str):
+
     """
     Парсит ссылки на бюллетени с одной страницы:
     <a class="accordeon-inner__item-title link xls"
@@ -32,10 +28,13 @@ def parse_page_links(html: str, start_date: date, end_date: date, url: str):
             continue
 
         try:
+            # TODO: split("oil_xls_")[1][:8] - заменить на регулярные выражения
             date_str = href.split("oil_xls_")[1][:8]
+            # TODO: Использование строки "%Y%m%d" вынести в константу
             file = datetime.datetime.strptime(date_str, "%Y%m%d").date()
             if start_date <= file <= end_date:
                 u = href if href.startswith("http") else (
+                    # TODO: Риск двойных слэшей при склейке URL
                     f"{url}{href}"
                     )
                 results.append((u, file))
