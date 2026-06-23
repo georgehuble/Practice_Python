@@ -25,9 +25,11 @@ class Distributor:
             return SlackParser()
         return MattermostParser()
 
+
 class Parser:
     """Базовый класс парсер"""
     pass
+
 
 class ParsedMessage:
     """There is no need to describe anything here."""

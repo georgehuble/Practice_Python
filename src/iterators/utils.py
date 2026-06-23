@@ -17,6 +17,7 @@ class Page:
     results: Iterable[SomeRemoteData] = field(default_factory=list)
     next: int | None = None
 
+
 def request(query: Query) -> Page:
     data = [i for i in range(0, 10)]
     chunks = list(batched(data, query.per_page))
@@ -60,5 +61,3 @@ class Fibo:
         else:
             raise StopIteration
         return result
-
-print(list(Fibo(10)))

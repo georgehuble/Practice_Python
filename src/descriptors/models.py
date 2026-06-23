@@ -39,6 +39,7 @@ class Model:
     name = Name()
     slug = Slug()
     href = Href()
+
     def __init__(self, payload: JSON):
         self.payload = payload
 
@@ -53,7 +54,8 @@ class Field:
         for key in keys:
             try:
                 result = result[key]
-            except KeyError: return None
+            except KeyError:
+                return None
         return result
 
     def __set__(self, instance, value):
@@ -62,7 +64,8 @@ class Field:
         for key in keys[:-1]:
             try:
                 result = result[key]
-            except KeyError: return None
+            except KeyError:
+                return None
         result[keys[-1]] = value
 
 

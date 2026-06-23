@@ -10,7 +10,9 @@ class Money:
 
     def __add__(self, other):
         if self.currency != other.currency:
-            raise NotComparisonException("Складывать разные валюты между собой нельзя!")
+            raise NotComparisonException(
+                "Складывать разные валютымежду собой нельзя!"
+                )
         return Money(value=self.value + other.value, currency=self.currency)
 
     def __sub__(self, other):
@@ -18,14 +20,19 @@ class Money:
 
     def __eq__(self, other):
         if isinstance(other, Money):
-            return self.value == other.value and self.currency == other.currency
+            return (
+                self.value == other.value
+                and self.currency == other.currency
+            )
         return False
 
     def __ne__(self, other):
         try:
             return Money(value=self.value, currency=self.currency != other)
         except NotComparisonException:
-            raise NotComparisonException("Складывать разные валюты между собой нельзя!")
+            raise NotComparisonException(
+                "Складывать разные валюты между собой нельзя!"
+                )
 
 
 class Wallet:
@@ -42,7 +49,8 @@ class Wallet:
     def __delitem__(self, item):
         try:
             del self.currencies[item]
-        except KeyError: f"На счету нет {item}"
+        except KeyError:
+            f"На счету нет {item}"
 
     def __len__(self):
         return len(self.currencies)

@@ -8,11 +8,12 @@ class ReadIntX:
     def __set__(self, instance, value):
         setattr(instance, self.name, value)
 
+
 # Data descriptor
 class Integer:
     @staticmethod
     def verify_coord(coord):
-        if type(coord) != int:
+        if not isinstance(coord) != int:
             raise TypeError("Coordinate must be an integer.")
 
     def __set_name__(self, owner, name):

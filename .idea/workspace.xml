@@ -6,7 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="b06b8951-a148-4a9b-a102-f306d27a8564" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/design/messages.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/design/messages.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/descriptors/ex1.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/descriptors/ex1.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/descriptors/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/descriptors/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/iterators/utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/iterators/utils.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -190,7 +192,8 @@
       <workItem from="1782116721563" duration="599000" />
       <workItem from="1782122052822" duration="4644000" />
       <workItem from="1782129242023" duration="34000" />
-      <workItem from="1782129280650" duration="205000" />
+      <workItem from="1782129280650" duration="977000" />
+      <workItem from="1782201639742" duration="626000" />
     </task>
     <servers />
   </component>
@@ -202,7 +205,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/descriptors/ex1.py</url>
-          <line>38</line>
+          <line>39</line>
           <option name="timeStamp" value="1" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
@@ -212,7 +215,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/descriptors/models.py</url>
-          <line>72</line>
+          <line>75</line>
           <option name="timeStamp" value="5" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
